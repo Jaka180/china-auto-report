@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国汽车出海深度报告 | China Auto Export Deep Dive 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#f5f4f0;--color-surface:#faf9f7;--color-surface-2:#ffffff;
+  --color-surface-offset:#eeebe6;--color-border:#d8d4ce;--color-divider:#e2dfd9;
+  --color-text:#1a1714;--color-text-muted:#6b6966;--color-text-faint:#b0afaa;
+  --color-primary:#c0392b;--color-primary-hover:#a93226;--color-primary-light:#fdecea;
+  --color-gold:#b7860c;--color-teal:#0e7490;--color-green:#16a34a;
+  --color-orange:#c05621;--color-blue:#1d4ed8;--color-purple:#7c3aed;
+  --color-red:#dc2626;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.07);--shadow-md:0 4px 16px rgba(0,0,0,.09);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.12);
+  --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-2xl:1.5rem;
+  --font-body:"Noto Sans SC","Inter",sans-serif;
+  --text-xs:clamp(.72rem,.68rem + .2vw,.82rem);
+  --text-sm:clamp(.82rem,.78rem + .22vw,.92rem);
+  --text-base:clamp(.92rem,.88rem + .22vw,1.05rem);
+  --text-lg:clamp(1.05rem,.95rem + .5vw,1.3rem);
+  --text-xl:clamp(1.3rem,1rem + 1vw,1.75rem);
+  --text-2xl:clamp(1.7rem,1.2rem + 2vw,2.5rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+  --space-12:3rem;--space-16:4rem;
+}
+[data-theme="dark"]{
+  --color-bg:#0f0e0d;--color-surface:#171614;--color-surface-2:#1e1c1b;
+  --color-surface-offset:#222020;--color-border:#2e2c2a;--color-divider:#252321;
+  --color-text:#e6e3de;--color-text-muted:#7a7875;--color-text-faint:#4a4846;
+  --color-primary:#e05a4a;--color-primary-hover:#c94535;--color-primary-light:#2d1510;
+  --color-gold:#f0c040;--color-teal:#22d3ee;--color-green:#4ade80;
+  --color-orange:#fb923c;--color-blue:#60a5fa;--color-purple:#a78bfa;
+  --color-red:#f87171;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.6;transition:background .25s,color .25s}
+img{display:block;max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%}
+button{cursor:pointer;font-family:var(--font-body)}
+
+/* ── HEADER ── */
+.site-header{position:sticky;top:0;z-index:100;background:var(--color-bg);border-bottom:1px solid var(--color-border);padding:var(--space-3) var(--space-8);display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.logo{display:flex;align-items:center;gap:var(--space-3)}
+.logo-mark{width:36px;height:36px;flex-shrink:0}
+.logo-text .title{font-size:var(--text-sm);font-weight:700;color:var(--color-text);line-height:1.2}
+.logo-text .subtitle{font-size:var(--text-xs);color:var(--color-text-muted)}
+.header-controls{display:flex;align-items:center;gap:var(--space-2)}
+.theme-toggle{padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);font-size:var(--text-sm);cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:var(--space-2)}
+.theme-toggle:hover{background:var(--color-surface-offset);border-color:var(--color-primary)}
+.date-badge{font-size:var(--text-xs);color:var(--color-text-muted);background:var(--color-surface);border:1px solid var(--color-border);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full,999px)}
+
+/* ── LAYOUT ── */
+.main-container{max-width:1280px;margin:0 auto;padding:var(--space-8) var(--space-6)}
+.section{margin-bottom:var(--space-12)}
+
+/* ── BILINGUAL LABELS ── */
+.bi{display:flex;flex-direction:column;gap:0}
+.bi .en{font-size:inherit;font-weight:inherit;color:inherit;line-height:1.3}
+.bi .zh{font-size:.82em;color:var(--color-text-muted);line-height:1.3}
+
+/* ── SECTION HEADERS ── */
+.section-header{margin-bottom:var(--space-6)}
+.section-title{font-size:var(--text-xl);font-weight:700;line-height:1.2;margin-bottom:var(--space-1)}
+.section-title .en{font-size:inherit}
+.section-title .zh{font-size:.62em;font-weight:500;color:var(--color-text-muted);margin-top:2px}
+.section-desc{font-size:var(--text-sm);color:var(--color-text-muted);max-width:72ch}
+.section-desc .en{color:var(--color-text-faint)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--color-primary) 0%,#7c0a02 100%);color:#fff;padding:var(--space-12) var(--space-8);border-radius:var(--radius-2xl);margin-bottom:var(--space-10);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-40px;left:30%;width:200px;height:200px;background:rgba(255,255,255,.04);border-radius:50%}
+.hero-content{position:relative;z-index:1}
+.hero-eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.12em;opacity:.75;margin-bottom:var(--space-3)}
+.hero-title{font-size:var(--text-2xl);font-weight:700;line-height:1.15;margin-bottom:var(--space-2)}
+.hero-title .zh{display:block;font-size:.55em;font-weight:400;opacity:.75;margin-top:var(--space-1)}
+.hero-desc{font-size:var(--text-sm);opacity:.85;max-width:60ch;margin-bottom:var(--space-6)}
+.hero-desc .zh{opacity:.65}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-4);margin-bottom:var(--space-8)}
+.kpi-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5);box-shadow:var(--shadow-sm);transition:box-shadow .2s}
+.kpi-card:hover{box-shadow:var(--shadow-md)}
+.kpi-icon{font-size:1.4rem;margin-bottom:var(--space-2)}
+.kpi-value{font-size:var(--text-xl);font-weight:700;color:var(--color-primary);line-height:1.1;margin-bottom:var(--space-1)}
+.kpi-label .en{font-size:var(--text-sm);font-weight:600;color:var(--color-text)}
+.kpi-label .zh{font-size:var(--text-xs);color:var(--color-text-muted)}
+.kpi-note{font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-1)}
+
+/* ── CHARTS ── */
+.chart-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);margin-bottom:var(--space-6)}
+.chart-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+.chart-card-title{font-size:var(--text-sm);font-weight:700;color:var(--color-text);line-height:1.2}
+.chart-card-title .zh{font-size:.85em;font-weight:400;color:var(--color-text-muted)}
+.chart-wrap{position:relative;height:280px;margin-top:var(--space-4)}
+
+/* ── TABS ── */
+.tabs-wrap{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-5)}
+.tab-btn{padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font-size:var(--text-xs);cursor:pointer;transition:all .18s;white-space:nowrap}
+.tab-btn:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.tab-btn.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ── COMPANY CARD ── */
+.company-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-sm)}
+.company-header{display:flex;align-items:flex-start;gap:var(--space-5);margin-bottom:var(--space-6);padding-bottom:var(--space-5);border-bottom:1px solid var(--color-divider)}
+.company-emblem{width:56px;height:56px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--color-border)}
+.company-info{flex:1}
+.company-name{font-size:var(--text-lg);font-weight:700;line-height:1.2}
+.company-name .en{color:var(--color-text)}
+.company-name .zh{font-size:.72em;color:var(--color-text-muted);font-weight:500}
+.company-tagline{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1)}
+.company-tagline .zh{color:var(--color-text-faint)}
+.company-kpis{display:flex;gap:var(--space-4);flex-wrap:wrap}
+.ckpi{text-align:center;min-width:80px}
+.ckpi-value{font-size:var(--text-lg);font-weight:700;color:var(--color-primary);line-height:1}
+.ckpi-label .en{font-size:var(--text-xs);color:var(--color-text-muted);display:block}
+.ckpi-label .zh{font-size:.85em;color:var(--color-text-faint);display:block}
+.growth-pos{color:var(--color-green)!important}
+.growth-neg{color:var(--color-red)!important}
+
+/* ── TWO-COL LAYOUT inside company card ── */
+.company-body{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.sub-section-title{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-3);padding-bottom:var(--space-2);border-bottom:1px solid var(--color-divider)}
+.sub-section-title .zh{font-size:.82em;font-weight:400;color:var(--color-text-muted)}
+
+/* ── MARKET TABLE ── */
+.mkt-table{width:100%;font-size:var(--text-xs)}
+.mkt-table th{text-align:left;color:var(--color-text-muted);font-weight:600;padding:var(--space-1) var(--space-2);border-bottom:1px solid var(--color-divider)}
+.mkt-table th .en{font-style:italic;font-weight:400}
+.mkt-table td{padding:var(--space-2) var(--space-2);border-bottom:1px solid var(--color-divider)}
+.mkt-table tr:last-child td{border-bottom:none}
+.mkt-bar-wrap{display:flex;align-items:center;gap:var(--space-2)}
+.mkt-bar{height:6px;border-radius:3px;background:var(--color-primary);opacity:.7;flex-shrink:0}
+.mkt-vol{font-weight:600;color:var(--color-text);white-space:nowrap}
+.mkt-share{color:var(--color-text-muted)}
+
+/* ── FACTORY LIST ── */
+.factory-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.factory-item{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-3);background:var(--color-surface-2);border-radius:var(--radius-md);border:1px solid var(--color-divider)}
+.factory-flag{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.factory-info{flex:1;min-width:0}
+.factory-name{font-size:var(--text-xs);font-weight:600;color:var(--color-text);line-height:1.3}
+.factory-name .en{font-weight:400;color:var(--color-text-muted);font-style:italic}
+.factory-detail{font-size:.78rem;color:var(--color-text-muted);margin-top:2px}
+.factory-detail .en{color:var(--color-text-faint);font-style:italic}
+.factory-status{font-size:.72rem;font-weight:600;padding:2px var(--space-2);border-radius:var(--radius-full,999px);white-space:nowrap;flex-shrink:0}
+.factory-status .en{display:block;font-size:.85em;font-style:italic;font-weight:400}
+.status-active{background:rgba(22,163,74,.15);color:var(--color-green)}
+.status-building{background:rgba(14,116,144,.15);color:var(--color-teal)}
+.status-planned{background:rgba(180,180,60,.13);color:var(--color-gold)}
+
+/* ── RANKING TABLE ── */
+.rank-table{width:100%;font-size:var(--text-xs);border-collapse:collapse}
+.rank-table th{text-align:left;padding:var(--space-2) var(--space-3);background:var(--color-surface-offset);font-weight:600;border-bottom:2px solid var(--color-border)}
+.rank-table th .en{font-style:italic;font-weight:400;color:var(--color-text-muted)}
+.rank-table td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--color-divider)}
+.rank-table tr:hover td{background:var(--color-surface-offset)}
+.rank-no{font-weight:700;color:var(--color-text-faint);width:32px}
+.rank-no.top3{color:var(--color-gold);font-size:var(--text-sm)}
+.rank-name .en{font-weight:700;color:var(--color-text)}
+.rank-name .zh{color:var(--color-text-muted);font-size:.9em}
+.rank-bar-wrap{display:flex;align-items:center;gap:var(--space-2)}
+.rank-bar{height:8px;border-radius:4px;background:var(--color-primary);opacity:.7}
+.badge{display:inline-flex;align-items:center;gap:2px;font-size:.72rem;font-weight:600;padding:1px var(--space-2);border-radius:var(--radius-full,999px)}
+.badge-up{background:rgba(22,163,74,.15);color:var(--color-green)}
+.badge-down{background:rgba(220,38,38,.15);color:var(--color-red)}
+.badge-new{background:rgba(14,116,144,.15);color:var(--color-teal)}
+.tag-legacy{background:var(--color-primary-light);color:var(--color-primary);font-size:.7rem;padding:1px var(--space-2);border-radius:var(--radius-full,999px)}
+.tag-nev{background:rgba(14,116,144,.15);color:var(--color-teal);font-size:.7rem;padding:1px var(--space-2);border-radius:var(--radius-full,999px)}
+
+/* ── MARKET GRID ── */
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}
+.market-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5)}
+.market-flag{font-size:2rem;margin-bottom:var(--space-2)}
+.market-name{font-size:var(--text-sm);font-weight:700;line-height:1.2;margin-bottom:var(--space-1)}
+.market-name .zh{font-weight:400;color:var(--color-text-muted);font-size:.85em}
+.market-share{font-size:var(--text-lg);font-weight:700;color:var(--color-primary);margin-bottom:var(--space-3)}
+.market-leaders{font-size:var(--text-xs);color:var(--color-text-muted)}
+.market-leaders strong{color:var(--color-text);font-weight:600}
+.market-leaders .zh{color:var(--color-text-faint)}
+
+/* ── STRATEGY GRID ── */
+.strategy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
+.strategy-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-5)}
+.strategy-icon{font-size:1.8rem;margin-bottom:var(--space-3)}
+.strategy-title{font-size:var(--text-sm);font-weight:700;margin-bottom:var(--space-1)}
+.strategy-title .en{font-size:.82em;font-weight:400;color:var(--color-text-muted);font-style:italic;display:block}
+.strategy-body{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6}
+.strategy-body .en{color:var(--color-text-faint);font-style:italic;margin-top:var(--space-1);display:block}
+.strategy-examples{margin-top:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.example-chip{font-size:.7rem;padding:2px var(--space-2);background:var(--color-surface-offset);border-radius:var(--radius-full,999px);color:var(--color-text-muted)}
+
+/* ── DIVIDER ── */
+.section-divider{height:1px;background:var(--color-divider);margin:var(--space-8) 0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .strategy-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .chart-grid-2{grid-template-columns:1fr}
+  .company-body{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .market-grid{grid-template-columns:1fr 1fr}
+  .main-container{padding:var(--space-5) var(--space-4)}
+}
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .market-grid{grid-template-columns:1fr}
+  .company-kpis{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="中国汽车出海报告">
+      <rect width="36" height="36" rx="8" fill="#c0392b"/>
+      <path d="M6 24 L10 14 L14 20 L18 12 L22 18 L26 10 L30 16" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="30" cy="16" r="2.5" fill="#f0c040"/>
+    </svg>
+    <div class="logo-text">
+      <div class="title">China Auto Export Intelligence Report 2025</div>
+      <div class="subtitle">中国汽车出海深度报告</div>
+    </div>
+  </div>
+  <div class="header-controls">
+    <span class="date-badge">2025 Annual · 截至2025年末</span>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="切换主题">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      主题 Theme
+    </button>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">🏭 2025 China Auto Export Intelligence · 中国汽车出海年度追踪</div>
+      <h1 class="hero-title">
+        China's Auto Exports: World #1 for 3 Consecutive Years
+        <span class="zh">中国汽车出口：连续三年全球第一</span>
+      </h1>
+      <p class="hero-desc">
+        深度覆盖8大传统车企 + 6大新势力 · 全球主要市场销量 · 海外工厂布局
+        <span class="en">In-depth coverage of 8 legacy OEMs + 6 NEV startups · Regional sales breakdown · Overseas factory footprint</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon">🚗</div>
+      <div class="kpi-value">709.8<span style="font-size:.5em;font-weight:500">万辆</span></div>
+      <div class="kpi-label"><span class="en">Total Exports 2025</span><span class="zh">2025年出口总量</span></div>
+      <div class="kpi-note">同比 YoY +23.1%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">⚡</div>
+      <div class="kpi-value">261.5<span style="font-size:.5em;font-weight:500">万辆</span></div>
+      <div class="kpi-label"><span class="en">NEV Exports</span><span class="zh">新能源出口量</span></div>
+      <div class="kpi-note">同比 YoY +103.7%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🌍</div>
+      <div class="kpi-value">#1</div>
+      <div class="kpi-label"><span class="en">Global Export Rank</span><span class="zh">全球汽车出口排名</span></div>
+      <div class="kpi-note">连续3年 3 years straight</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">🏆</div>
+      <div class="kpi-value">134<span style="font-size:.5em;font-weight:500">万辆</span></div>
+      <div class="kpi-label"><span class="en">Chery: Legacy OEM #1</span><span class="zh">奇瑞：传统车企第一</span></div>
+      <div class="kpi-note">同比 YoY +12%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">⚡</div>
+      <div class="kpi-value">142%</div>
+      <div class="kpi-label"><span class="en">BYD YoY Growth</span><span class="zh">比亚迪出口增速</span></div>
+      <div class="kpi-note">105万辆 1.05M units</div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">Export Volume Visual Analysis</div>
+        <div class="zh">出口量可视化分析</div>
+      </div>
+    </div>
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">
+          <div class="en">Legacy 8 Export Volume (2025, 10K units)</div>
+          <div class="zh">传统8强出口量（2025年，万辆）</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart1"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">
+          <div class="en">Legacy OEM YoY Growth Rate (%)</div>
+          <div class="zh">传统车企同比增速 (%)</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart2"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-grid-2">
+      <div class="chart-card">
+        <div class="chart-card-title">
+          <div class="en">NEV Startup Export Volume (2025, 10K units)</div>
+          <div class="zh">新势力出口量（2025年，万辆）</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart3"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">
+          <div class="en">Export Destination Mix 2025</div>
+          <div class="zh">中国汽车出口目的地分布</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart4"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- LEGACY OEMs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">8 Legacy OEMs — Export Details</div>
+        <div class="zh">🏭 八大传统车企出海详情</div>
+      </div>
+      <div class="section-desc">
+        <div class="en">Chery · SAIC · BYD · Changan · GWM · Geely · Dongfeng · GAC</div>
+        <div class="zh">奇瑞、上汽、比亚迪、长安、长城、吉利、东风、广汽</div>
+      </div>
+    </div>
+    <div class="tabs-wrap" id="legacyTabs">
+      <button class="tab-btn active" onclick="switchTab(event,'legacy','qirui')">奇瑞 Chery</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','saic')">上汽 SAIC</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','byd')">比亚迪 BYD</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','changan')">长安 Changan</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','gwm')">长城 GWM</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','geely')">吉利 Geely</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','dongfeng')">东风 Dongfeng</button>
+      <button class="tab-btn" onclick="switchTab(event,'legacy','gac')">广汽 GAC</button>
+    </div>
+
+    <!-- 奇瑞 -->
+    <div class="tab-content active" id="legacy-qirui">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(192,57,43,.12)">🚀</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Chery Automobile</span> <span class="zh">奇瑞汽车</span></div>
+            <div class="company-tagline"><span class="en">Export champion among legacy OEMs, 30+ years overseas</span><span class="zh">传统车企出口冠军，深耕海外30年</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">134万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+12%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">80+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇷🇺 俄罗斯/CIS</span><span class="en">Russia/CIS</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:60px"></div><span class="mkt-vol">38万</span></div></td><td class="mkt-share">28%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇧🇷 拉丁美洲</span><span class="en">Latin America</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:50px"></div><span class="mkt-vol">32万</span></div></td><td class="mkt-share">24%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">Middle East/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:36px"></div><span class="mkt-vol">22万</span></div></td><td class="mkt-share">16%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:26px"></div><span class="mkt-vol">16万</span></div></td><td class="mkt-share">12%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇪🇺 欧洲</span><span class="en">Europe</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:16px"></div><span class="mkt-vol">10万</span></div></td><td class="mkt-share">7%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:24px"></div><span class="mkt-vol">16万</span></div></td><td class="mkt-share">13%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇷🇺</div><div class="factory-info"><div class="factory-name"><span class="en">Kaluga Plant, Russia</span><span class="zh">俄罗斯卡卢加工厂</span></div><div class="factory-detail"><span class="en">100K/yr, JV with AVTOTOR</span><span class="zh">年产能10万辆，与AVTOTOR合作</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇧🇷</div><div class="factory-info"><div class="factory-name"><span class="en">Jacareí Plant, Brazil</span><span class="zh">巴西雅卡雷伊工厂</span></div><div class="factory-detail"><span class="en">150K/yr, wholly-owned</span><span class="zh">年产能15万辆，奇瑞独资</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇿🇦</div><div class="factory-info"><div class="factory-name"><span class="en">Cape Town CKD, South Africa</span><span class="zh">南非开普敦CKD组装</span></div><div class="factory-detail"><span class="en">30K/yr capacity</span><span class="zh">年产能3万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇲🇾</div><div class="factory-info"><div class="factory-name"><span class="en">Malaysia Plant (Proton JV)</span><span class="zh">马来西亚工厂（Proton合作）</span></div><div class="factory-detail"><span class="en">80K/yr</span><span class="zh">年产能8万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 上汽 -->
+    <div class="tab-content" id="legacy-saic">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(29,78,216,.1)">🏢</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">SAIC Motor</span> <span class="zh">上汽集团</span></div>
+            <div class="company-tagline"><span class="en">MG brand leads exports; India & SE Asia twin engines</span><span class="zh">MG品牌主力出口，印度/东南亚双引擎</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">107万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-neg">-8%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">100+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇬🇧 欧洲（MG）</span><span class="en">Europe (MG)</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">30万</span></div></td><td class="mkt-share">28%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇮🇳 印度</span><span class="en">India</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:45px"></div><span class="mkt-vol">24万</span></div></td><td class="mkt-share">22%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:38px"></div><span class="mkt-vol">21万</span></div></td><td class="mkt-share">20%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:28px"></div><span class="mkt-vol">15万</span></div></td><td class="mkt-share">14%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:28px"></div><span class="mkt-vol">17万</span></div></td><td class="mkt-share">16%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇹🇭</div><div class="factory-info"><div class="factory-name"><span class="en">Thailand Plant (MG Brand)</span><span class="zh">泰国MG工厂</span></div><div class="factory-detail"><span class="en">180K/yr capacity</span><span class="zh">年产能18万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇮🇳</div><div class="factory-info"><div class="factory-name"><span class="en">Haryana MG Motor India</span><span class="zh">印度哈里亚纳MG工厂</span></div><div class="factory-detail"><span class="en">100K/yr capacity</span><span class="zh">年产能10万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇮🇩</div><div class="factory-info"><div class="factory-name"><span class="en">Cikarang Plant, Indonesia</span><span class="zh">印尼锡拉亚工厂</span></div><div class="factory-detail"><span class="en">120K/yr capacity</span><span class="zh">年产能12万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇬🇧</div><div class="factory-info"><div class="factory-name"><span class="en">Longbridge UK Plant (Planned)</span><span class="zh">英国长桥MG工厂（规划）</span></div><div class="factory-detail"><span class="en">50K/yr</span><span class="zh">年产能5万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 比亚迪 -->
+    <div class="tab-content" id="legacy-byd">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(22,163,74,.12)">⚡</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">BYD</span> <span class="zh">比亚迪</span></div>
+            <div class="company-tagline"><span class="en">Fastest-growing NEV exporter, global factory footprint materializing</span><span class="zh">新能源出口最强爆发，全球工厂全面落地</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">105万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+142%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">70+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:60px"></div><span class="mkt-vol">28万</span></div></td><td class="mkt-share">27%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇧🇷 拉丁美洲</span><span class="en">Latin America</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:46px"></div><span class="mkt-vol">22万</span></div></td><td class="mkt-share">21%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇪🇺 欧洲</span><span class="en">Europe</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:38px"></div><span class="mkt-vol">18万</span></div></td><td class="mkt-share">17%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:28px"></div><span class="mkt-vol">14万</span></div></td><td class="mkt-share">13%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇦🇺 澳新</span><span class="en">Aus/NZ</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:20px"></div><span class="mkt-vol">10万</span></div></td><td class="mkt-share">10%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:24px"></div><span class="mkt-vol">13万</span></div></td><td class="mkt-share">12%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇹🇭</div><div class="factory-info"><div class="factory-name"><span class="en">Rayong Plant, Thailand</span><span class="zh">泰国罗勇工厂</span></div><div class="factory-detail"><span class="en">150K/yr, operational since 2024</span><span class="zh">年产能15万辆，2024年投产</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇧🇷</div><div class="factory-info"><div class="factory-name"><span class="en">Camaçari Plant, Brazil</span><span class="zh">巴西卡马萨里工厂</span></div><div class="factory-detail"><span class="en">150K/yr, opened late 2024</span><span class="zh">年产能15万辆，2024年底投产</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇺🇿</div><div class="factory-info"><div class="factory-name"><span class="en">Uzbekistan Plant</span><span class="zh">乌兹别克斯坦工厂</span></div><div class="factory-detail"><span class="en">50K/yr</span><span class="zh">年产能5万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇭🇺</div><div class="factory-info"><div class="factory-name"><span class="en">Szeged Plant, Hungary</span><span class="zh">匈牙利塞格德工厂</span></div><div class="factory-detail"><span class="en">150K/yr, opening 2026</span><span class="zh">年产能15万辆，2026年投产</span></div></div><div class="factory-status status-building"><span class="en">Under Construction</span><span class="zh">建设中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇲🇽</div><div class="factory-info"><div class="factory-name"><span class="en">Mexico Plant (Planned)</span><span class="zh">墨西哥工厂（规划）</span></div><div class="factory-detail"><span class="en">150K/yr</span><span class="zh">年产能15万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 长安 -->
+    <div class="tab-content" id="legacy-changan">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(14,116,144,.12)">🌊</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Changan Automobile</span> <span class="zh">长安汽车</span></div>
+            <div class="company-tagline"><span class="en">Thailand plant opened May 2025; SE Asia strategy escalating</span><span class="zh">泰国工厂2025年5月投产，东南亚战略升级</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">64万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+55%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">60+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇷🇺 俄罗斯/CIS</span><span class="en">Russia/CIS</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:52px"></div><span class="mkt-vol">18万</span></div></td><td class="mkt-share">28%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:44px"></div><span class="mkt-vol">16万</span></div></td><td class="mkt-share">25%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:32px"></div><span class="mkt-vol">11万</span></div></td><td class="mkt-share">17%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇧🇷 拉丁美洲</span><span class="en">Latin America</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:24px"></div><span class="mkt-vol">8万</span></div></td><td class="mkt-share">13%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:30px"></div><span class="mkt-vol">11万</span></div></td><td class="mkt-share">17%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇹🇭</div><div class="factory-info"><div class="factory-name"><span class="en">Thailand Plant (Deepal/Venucia)</span><span class="zh">泰国工厂（启辰/深蓝）</span></div><div class="factory-detail"><span class="en">100K/yr, opened May 2025</span><span class="zh">年产能10万辆，2025年5月投产</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇰🇿</div><div class="factory-info"><div class="factory-name"><span class="en">Kazakhstan Plant (KIA JV)</span><span class="zh">哈萨克斯坦KIA合作工厂</span></div><div class="factory-detail"><span class="en">30K/yr CKD assembly</span><span class="zh">年产能3万辆，CKD组装</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇸🇦</div><div class="factory-info"><div class="factory-name"><span class="en">Saudi Arabia Plant (Planned)</span><span class="zh">沙特工厂（规划）</span></div><div class="factory-detail"><span class="en">JV with PIF, 100K/yr</span><span class="zh">与PIF合资，年产能10万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 长城 -->
+    <div class="tab-content" id="legacy-gwm">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(215,119,6,.12)">🏔️</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Great Wall Motor (GWM)</span> <span class="zh">长城汽车</span></div>
+            <div class="company-tagline"><span class="en">Haval/Tank/Ora global rollout; Thailand plant leads</span><span class="zh">哈弗/坦克/欧拉全球布局，泰国工厂领先</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">50万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+25%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">170+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇷🇺 俄罗斯/CIS</span><span class="en">Russia/CIS</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">16万</span></div></td><td class="mkt-share">32%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:44px"></div><span class="mkt-vol">13万</span></div></td><td class="mkt-share">26%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:28px"></div><span class="mkt-vol">8万</span></div></td><td class="mkt-share">16%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇦🇺 澳洲</span><span class="en">Australia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:22px"></div><span class="mkt-vol">6万</span></div></td><td class="mkt-share">12%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:22px"></div><span class="mkt-vol">7万</span></div></td><td class="mkt-share">14%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇹🇭</div><div class="factory-info"><div class="factory-name"><span class="en">Rayong Plant, Thailand (Haval/Ora)</span><span class="zh">泰国罗勇工厂（哈弗/欧拉）</span></div><div class="factory-detail"><span class="en">80K/yr, converted from BMW plant</span><span class="zh">年产能8万辆，原宝马工厂改建</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇷🇺</div><div class="factory-info"><div class="factory-name"><span class="en">Tula Plant, Russia</span><span class="zh">俄罗斯图拉工厂</span></div><div class="factory-detail"><span class="en">150K/yr capacity</span><span class="zh">年产能15万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇿🇦</div><div class="factory-info"><div class="factory-name"><span class="en">South Africa Plant (Planned)</span><span class="zh">南非工厂（规划）</span></div><div class="factory-detail"><span class="en">50K/yr</span><span class="zh">年产能5万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 吉利 -->
+    <div class="tab-content" id="legacy-geely">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(124,58,237,.12)">🌐</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Geely Auto</span> <span class="zh">吉利汽车</span></div>
+            <div class="company-tagline"><span class="en">Volvo/Polestar/Lotus synergy; global M&A strategy</span><span class="zh">沃尔沃/极星/路特斯协同出海，全球并购战略</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">42万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+18%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">5+</div><div class="ckpi-label"><span class="en">Sub-brands</span><span class="zh">旗下品牌</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇪🇺 欧洲</span><span class="en">Europe</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">13万</span></div></td><td class="mkt-share">31%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:38px"></div><span class="mkt-vol">9万</span></div></td><td class="mkt-share">21%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:28px"></div><span class="mkt-vol">7万</span></div></td><td class="mkt-share">17%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:36px"></div><span class="mkt-vol">13万</span></div></td><td class="mkt-share">31%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇧🇾</div><div class="factory-info"><div class="factory-name"><span class="en">BelGee Plant, Belarus</span><span class="zh">白俄罗斯BelGee工厂</span></div><div class="factory-detail"><span class="en">60K/yr, JV</span><span class="zh">年产能6万辆，合资工厂</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇲🇾</div><div class="factory-info"><div class="factory-name"><span class="en">Proton Plant, Malaysia</span><span class="zh">马来西亚Proton工厂</span></div><div class="factory-detail"><span class="en">49.9% stake in Proton, 200K/yr</span><span class="zh">宝腾49.9%股权，年产能20万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇦🇹</div><div class="factory-info"><div class="factory-name"><span class="en">Graz Plant, Austria (Magna)</span><span class="zh">奥地利格拉茨工厂（Magna）</span></div><div class="factory-detail"><span class="en">Lotus/Polestar contract, 50K/yr</span><span class="zh">路特斯/极星代工，年产能5万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 东风 -->
+    <div class="tab-content" id="legacy-dongfeng">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(75,85,99,.12)">🔧</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Dongfeng Motor</span> <span class="zh">东风汽车</span></div>
+            <div class="company-tagline"><span class="en">Lantu/Mengshi accelerating exports; MENA is primary target</span><span class="zh">岚图/猛士加速出海，中东北非为主阵地</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">25万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+20%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">50+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🌍 中东/北非</span><span class="en">MENA</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">9万</span></div></td><td class="mkt-share">36%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇷🇺 俄罗斯/CIS</span><span class="en">Russia/CIS</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:38px"></div><span class="mkt-vol">6万</span></div></td><td class="mkt-share">24%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">Southeast Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:25px"></div><span class="mkt-vol">4万</span></div></td><td class="mkt-share">16%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:36px"></div><span class="mkt-vol">6万</span></div></td><td class="mkt-share">24%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇿🇦</div><div class="factory-info"><div class="factory-name"><span class="en">KZN Province CKD, South Africa</span><span class="zh">南非KZN省CKD组装</span></div><div class="factory-detail"><span class="en">20K/yr capacity</span><span class="zh">年产能2万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇸🇦</div><div class="factory-info"><div class="factory-name"><span class="en">Saudi Arabia JV Plant (Planned)</span><span class="zh">沙特合资工厂（规划）</span></div><div class="factory-detail"><span class="en">100K/yr capacity</span><span class="zh">年产能10万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 广汽 -->
+    <div class="tab-content" id="legacy-gac">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(157,23,77,.12)">🦅</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">GAC Group</span> <span class="zh">广汽集团</span></div>
+            <div class="company-tagline"><span class="en">Trumpchi/Aion going global in early stage, rapidly expanding</span><span class="zh">传祺/埃安出海起步阶段，海外布局快速推进</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">13万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+30%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">30+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets (10K units)</span><span class="zh"> / 主要市场销量（万辆）</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🌍 中东/非洲</span><span class="en">ME/Africa</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">5万</span></div></td><td class="mkt-share">38%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">SE Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:38px"></div><span class="mkt-vol">4万</span></div></td><td class="mkt-share">31%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:36px"></div><span class="mkt-vol">4万</span></div></td><td class="mkt-share">31%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇹🇭</div><div class="factory-info"><div class="factory-name"><span class="en">Thailand Plant (Aion)</span><span class="zh">泰国工厂（埃安）</span></div><div class="factory-detail"><span class="en">50K/yr, under construction 2025</span><span class="zh">年产能5万辆，2025年建设中</span></div></div><div class="factory-status status-building"><span class="en">Under Construction</span><span class="zh">建设中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇦🇪</div><div class="factory-info"><div class="factory-name"><span class="en">Dubai Assembly Base</span><span class="zh">迪拜组装基地</span></div><div class="factory-detail"><span class="en">10K/yr CKD</span><span class="zh">年产能1万辆，CKD</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- NEV STARTUPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">6 NEV Startups — Export Details</div>
+        <div class="zh">⚡ 六大新势力出海详情</div>
+      </div>
+      <div class="section-desc">
+        <div class="en">Leapmotor · XPENG · NIO · Li Auto · Xiaomi Auto (Li Auto &amp; Xiaomi not yet exporting at scale)</div>
+        <div class="zh">零跑、小鹏、蔚来、理想、小米汽车（理想/小米尚未大规模出海）</div>
+      </div>
+    </div>
+    <div class="tabs-wrap" id="nevTabs">
+      <button class="tab-btn active" onclick="switchTab(event,'nev','leapmotor')">零跑 Leapmotor</button>
+      <button class="tab-btn" onclick="switchTab(event,'nev','xpeng')">小鹏 XPENG</button>
+      <button class="tab-btn" onclick="switchTab(event,'nev','nio')">蔚来 NIO</button>
+      <button class="tab-btn" onclick="switchTab(event,'nev','lixiang')">理想 Li Auto</button>
+      <button class="tab-btn" onclick="switchTab(event,'nev','xiaomi')">小米 Xiaomi</button>
+    </div>
+
+    <!-- 零跑 -->
+    <div class="tab-content active" id="nev-leapmotor">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(249,115,22,.12)">🐆</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Leapmotor</span> <span class="zh">零跑汽车</span></div>
+            <div class="company-tagline"><span class="en">Stellantis holds 20%; leveraging European dealer network</span><span class="zh">Stellantis持股20%，借道欧洲渠道出海</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">6.7万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+839%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">13</div><div class="ckpi-label"><span class="en">European markets</span><span class="zh">出口欧洲国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets</span><span class="zh"> / 主要市场销量</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇪🇺 欧洲</span><span class="en">Europe</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">4.5万</span></div></td><td class="mkt-share">67%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">SE Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:20px"></div><span class="mkt-vol">1.3万</span></div></td><td class="mkt-share">19%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:12px"></div><span class="mkt-vol">0.9万</span></div></td><td class="mkt-share">14%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇵🇱</div><div class="factory-info"><div class="factory-name"><span class="en">Tychy Plant, Poland (Stellantis Contract)</span><span class="zh">波兰蒂黑工厂（Stellantis代工）</span></div><div class="factory-detail"><span class="en">100K/yr, avoids EU tariffs</span><span class="zh">年产能10万辆，规避欧盟关税</span></div></div><div class="factory-status status-building"><span class="en">Under Construction</span><span class="zh">建设中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇮🇩</div><div class="factory-info"><div class="factory-name"><span class="en">Indonesia Partner Plant</span><span class="zh">印尼合作工厂</span></div><div class="factory-detail"><span class="en">20K/yr CKD</span><span class="zh">年产能2万辆，CKD</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小鹏 -->
+    <div class="tab-content" id="nev-xpeng">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(37,99,235,.12)">🛸</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">XPENG</span> <span class="zh">小鹏汽车</span></div>
+            <div class="company-tagline"><span class="en">Direct European presence; Mona driving SE Asia exports</span><span class="zh">欧洲直营领先，Mona出口东南亚强劲</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">4.5万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+210%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">30+</div><div class="ckpi-label"><span class="en">Countries</span><span class="zh">出口国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets</span><span class="zh"> / 主要市场销量</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇪🇺 欧洲</span><span class="en">Europe</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:52px"></div><span class="mkt-vol">1.8万</span></div></td><td class="mkt-share">40%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌏 东南亚</span><span class="en">SE Asia</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:42px"></div><span class="mkt-vol">1.5万</span></div></td><td class="mkt-share">33%</td></tr>
+                <tr><td><span class="bi"><span class="en"🌍 中东</span><span class="en">Middle East</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:18px"></div><span class="mkt-vol">0.6万</span></div></td><td class="mkt-share">13%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:16px"></div><span class="mkt-vol">0.6万</span></div></td><td class="mkt-share">14%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Production Bases</span><span class="zh"> / 海外生产基地</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇮🇩</div><div class="factory-info"><div class="factory-name"><span class="en">Indonesia Assembly Partner</span><span class="zh">印尼合作组装工厂</span></div><div class="factory-detail"><span class="en">20K/yr capacity</span><span class="zh">年产能2万辆</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇦🇹</div><div class="factory-info"><div class="factory-name"><span class="en">Graz, Austria (Magna Contract)</span><span class="zh">奥地利格拉茨（Magna代工）</span></div><div class="factory-detail"><span class="en">European local production</span><span class="zh">欧洲本地化生产</span></div></div><div class="factory-status status-building"><span class="en">Under Construction</span><span class="zh">建设中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇲🇾</div><div class="factory-info"><div class="factory-name"><span class="en">Malaysia Partner Plant</span><span class="zh">马来西亚合作工厂</span></div><div class="factory-detail"><span class="en">10K/yr</span><span class="zh">年产能1万辆</span></div></div><div class="factory-status status-planned"><span class="en">Planned</span><span class="zh">规划中</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 蔚来 -->
+    <div class="tab-content" id="nev-nio">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(71,85,105,.12)">🔵</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">NIO</span> <span class="zh">蔚来汽车</span></div>
+            <div class="company-tagline"><span class="en">Direct premium European sales; Battery Swap Network going global</span><span class="zh">欧洲直营高端市场，换电网络全球铺开</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">1.2万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">+45%</div><div class="ckpi-label"><span class="en">YoY Growth</span><span class="zh">同比增速</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">5</div><div class="ckpi-label"><span class="en">EU Countries</span><span class="zh">欧洲国家</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Key Markets</span><span class="zh"> / 主要市场销量</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Volume</span><span class="zh">销量</span></th><th><span class="en">Share</span><span class="zh">占比</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇳🇴 北欧（挪威为主）</span><span class="en">Nordics (Norway-led)</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:55px"></div><span class="mkt-vol">0.5万</span></div></td><td class="mkt-share">42%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇩🇪 德国/奥地利/瑞士</span><span class="en">Germany/Austria/Switzerland</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:36px"></div><span class="mkt-vol">0.3万</span></div></td><td class="mkt-share">25%</td></tr>
+                <tr><td><span class="bi"><span class="en"🇳🇱 荷兰/比利时</span><span class="en">Netherlands/Belgium</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:24px"></div><span class="mkt-vol">0.2万</span></div></td><td class="mkt-share">17%</td></tr>
+                <tr><td><span class="bi"><span class="en"其他 Others</span><span class="en">Others</span></span></td><td><div class="mkt-bar-wrap"><div class="mkt-bar" style="width:20px"></div><span class="mkt-vol">0.2万</span></div></td><td class="mkt-share">16%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Overseas Footprint</span><span class="zh"> / 海外布局</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🇩🇪</div><div class="factory-info"><div class="factory-name"><span class="en">Berlin European HQ</span><span class="zh">德国柏林欧洲总部</span></div><div class="factory-detail"><span class="en">Operations & R&D center, not a factory</span><span class="zh">运营/研发中心，非生产基地</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🇳🇴</div><div class="factory-info"><div class="factory-name"><span class="en">Norway Battery Swap Network</span><span class="zh">挪威换电站网络</span></div><div class="factory-detail"><span class="en">20+ swap stations operational</span><span class="zh">已建成换电站20+座</span></div></div><div class="factory-status status-active"><span class="en">Active</span><span class="zh">运营中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🌍</div><div class="factory-info"><div class="factory-name"><span class="en">Overseas Manufacturing</span><span class="zh">海外生产工厂</span></div><div class="factory-detail"><span class="en">No overseas factory; exports directly from China</span><span class="zh">目前无海外工厂，以直出口为主</span></div></div><div class="factory-status status-planned"><span class="en">None Planned</span><span class="zh">暂无规划</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 理想 -->
+    <div class="tab-content" id="nev-lixiang">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(5,150,105,.12)">🌿</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Li Auto</span> <span class="zh">理想汽车</span></div>
+            <div class="company-tagline"><span class="en">Began overseas expansion in 2025; Middle East is primary market</span><span class="zh">2025年开始海外布局，中东为首要市场</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value">0.5万</div><div class="ckpi-label"><span class="en">2025 Exports</span><span class="zh">2025出口量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value growth-pos">N/A</div><div class="ckpi-label"><span class="en">New to export</span><span class="zh">（全新出海）</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">3</div><div class="ckpi-label"><span class="en">Markets entered</span><span class="zh">已进入市场</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Markets Entered</span><span class="zh"> / 已进入市场</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Market</span><span class="zh">市场</span></th><th><span class="en">Status</span><span class="zh">状态</span></th><th><span class="en">Notes</span><span class="zh">备注</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="bi"><span class="en"🇸🇦 沙特阿拉伯</span><span class="en">Saudi Arabia</span></span></td><td><span style="color:var(--color-green);font-weight:600">已开店</span></td><td class="mkt-share">2025年Q1</td></tr>
+                <tr><td><span class="bi"><span class="en"🇦🇪 阿联酋</span><span class="en">UAE</span></span></td><td><span style="color:var(--color-green);font-weight:600">已开店</span></td><td class="mkt-share">2025年Q2</td></tr>
+                <tr><td><span class="bi"><span class="en"🇸🇬 新加坡</span><span class="en">Singapore</span></span></td><td><span style="color:var(--color-teal);font-weight:600">筹备中</span></td><td class="mkt-share">2025年H2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Export Strategy</span><span class="zh"> / 出海策略</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">🏪</div><div class="factory-info"><div class="factory-name"><span class="en">Direct Retail Model</span><span class="zh">直营店模式</span></div><div class="factory-detail"><span class="en">Replicating domestic DTC model; premium EREV SUVs</span><span class="zh">复制国内直营体验店模式，主打高端增程SUV</span></div></div><div class="factory-status status-active"><span class="en">In Progress</span><span class="zh">推进中</span></div></div>
+              <div class="factory-item"><div class="factory-flag">🏭</div><div class="factory-info"><div class="factory-name"><span class="en">Overseas Factory</span><span class="zh">海外工厂</span></div><div class="factory-detail"><span class="en">No factory plan yet; direct export only</span><span class="zh">暂无海外工厂计划，以直出口为主</span></div></div><div class="factory-status status-planned"><span class="en">None Yet</span><span class="zh">暂无</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 小米 -->
+    <div class="tab-content" id="nev-xiaomi">
+      <div class="company-card">
+        <div class="company-header">
+          <div class="company-emblem" style="background:rgba(249,115,22,.12)">🟠</div>
+          <div class="company-info">
+            <div class="company-name"><span class="en">Xiaomi Auto</span> <span class="zh">小米汽车</span></div>
+            <div class="company-tagline"><span class="en">Launched March 2024; no exports yet; 2027 target year for global entry</span><span class="zh">2024年3月上市，暂未出海，2027年为出海元年</span></div>
+          </div>
+          <div class="company-kpis">
+            <div class="ckpi"><div class="ckpi-value" style="color:var(--color-text-muted)">—</div><div class="ckpi-label"><span class="en">Exports (none yet)</span><span class="zh">出口量（尚未）</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">27万+</div><div class="ckpi-label"><span class="en">China Sales 2025</span><span class="zh">国内年销量</span></div></div>
+            <div class="ckpi"><div class="ckpi-value">2027</div><div class="ckpi-label"><span class="en">Export Target Year</span><span class="zh">出海目标年</span></div></div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div>
+            <div class="sub-section-title"><span class="en">Export Roadmap</span><span class="zh"> / 出海规划时间线</span></div>
+            <table class="mkt-table">
+              <thead><tr><th><span class="en">Timeline</span><span class="zh">时间</span></th><th><span class="en">Plan</span><span class="zh">计划</span></th></tr></thead>
+              <tbody>
+                <tr><td>2024–2026</td><td><span class="bi"><span class="en"专注国内产能爬坡与品牌建设</span><span class="en">Domestic capacity & brand building</span></span></td></tr>
+                <tr><td>2027 H1</td><td><span class="bi"><span class="en"首批出口东南亚（泰国/印尼）</span><span class="en">First exports to SE Asia (Thailand/Indonesia)</span></span></td></tr>
+                <tr><td>2027 H2</td><td><span class="bi"><span class="en"进入中东及欧洲部分市场</span><span class="en">Enter Middle East & select EU markets</span></span></td></tr>
+                <tr><td>2028+</td><td><span class="bi"><span class="en"全球化布局，考虑海外建厂</span><span class="en">Global rollout; overseas factory TBD</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="sub-section-title"><span class="en">Competitive Advantages for Export</span><span class="zh"> / 出海竞争优势</span></div>
+            <div class="factory-list">
+              <div class="factory-item"><div class="factory-flag">📱</div><div class="factory-info"><div class="factory-name"><span class="en">Xiaomi Ecosystem Synergy</span><span class="zh">小米生态系统协同</span></div><div class="factory-detail"><span class="en">Leveraging phone/appliance user base globally</span><span class="zh">手机/家电生态用户快速转化</span></div></div><div class="factory-status status-active"><span class="en">Key Advantage</span><span class="zh">核心优势</span></div></div>
+              <div class="factory-item"><div class="factory-flag">💰</div><div class="factory-info"><div class="factory-name"><span class="en">Highly Competitive Pricing</span><span class="zh">极具竞争力的价格带</span></div><div class="factory-detail"><span class="en">SU7 from ~$29K, best-in-class value</span><span class="zh">SU7起售21.59万人民币，性价比突出</span></div></div><div class="factory-status status-active"><span class="en">Key Advantage</span><span class="zh">核心优势</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- RANKING TABLE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">Export Volume Rankings — 2025</div>
+        <div class="zh">📊 出口量综合排名（2025年）</div>
+      </div>
+    </div>
+    <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm)">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th style="width:36px"><span class="en">Rank</span><span class="zh">排名</span></th>
+            <th><span class="en">Company</span><span class="zh">企业</span></th>
+            <th><span class="en">Type</span><span class="zh">类型</span></th>
+            <th><span class="en">2025 Exports</span><span class="zh">2025出口量</span></th>
+            <th style="width:160px"><span class="en">Scale</span><span class="zh">规模</span></th>
+            <th><span class="en">YoY Growth</span><span class="zh">同比增速</span></th>
+            <th><span class="en">Top Market</span><span class="zh">最大市场</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rank-no top3">①</td><td class="rank-name"><span class="en">Russia/CIS</span><span class="zh">奇瑞</span> <span class="en">Chery</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>134万辆</strong></td><td><div class="rank-bar" style="width:100%"></div></td><td><span class="badge badge-up">+12%</span></td><td><span class="bi"><span class="en"俄罗斯/CIS</span></span></td></tr>
+          <tr><td class="rank-no top3">②</td><td class="rank-name"><span class="en">Europe (MG)</span><span class="zh">上汽</span> <span class="en">SAIC</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>107万辆</strong></td><td><div class="rank-bar" style="width:80%"></div></td><td><span class="badge badge-down">-8%</span></td><td><span class="bi"><span class="en"欧洲（MG）</span></span></td></tr>
+          <tr><td class="rank-no top3">③</td><td class="rank-name"><span class="en">SE Asia</span><span class="zh">比亚迪</span> <span class="en">BYD</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>105万辆</strong></td><td><div class="rank-bar" style="width:78%"></div></td><td><span class="badge badge-up">+142%</span></td><td><span class="bi"><span class="en"东南亚</span></span></td></tr>
+          <tr><td class="rank-no">④</td><td class="rank-name"><span class="en">Russia/CIS</span><span class="zh">长安</span> <span class="en">Changan</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>64万辆</strong></td><td><div class="rank-bar" style="width:48%"></div></td><td><span class="badge badge-up">+55%</span></td><td><span class="bi"><span class="en"俄罗斯/CIS</span></span></td></tr>
+          <tr><td class="rank-no">⑤</td><td class="rank-name"><span class="en">Russia/CIS</span><span class="zh">长城</span> <span class="en">GWM</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>50万辆</strong></td><td><div class="rank-bar" style="width:37%"></div></td><td><span class="badge badge-up">+25%</span></td><td><span class="bi"><span class="en"俄罗斯/CIS</span></span></td></tr>
+          <tr><td class="rank-no">⑥</td><td class="rank-name"><span class="en">Europe</span><span class="zh">吉利</span> <span class="en">Geely</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>42万辆</strong></td><td><div class="rank-bar" style="width:31%"></div></td><td><span class="badge badge-up">+18%</span></td><td><span class="bi"><span class="en"欧洲</span></span></td></tr>
+          <tr><td class="rank-no">⑦</td><td class="rank-name"><span class="en">MENA</span><span class="zh">东风</span> <span class="en">Dongfeng</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>25万辆</strong></td><td><div class="rank-bar" style="width:19%"></div></td><td><span class="badge badge-up">+20%</span></td><td><span class="bi"><span class="en"中东/北非</span></span></td></tr>
+          <tr><td class="rank-no">⑧</td><td class="rank-name"><span class="en">ME/Africa</span><span class="zh">广汽</span> <span class="en">GAC</span></td><td><span class="tag-legacy">传统 Legacy</span></td><td><strong>13万辆</strong></td><td><div class="rank-bar" style="width:10%"></div></td><td><span class="badge badge-up">+30%</span></td><td><span class="bi"><span class="en"中东/非洲</span></span></td></tr>
+          <tr style="background:rgba(14,116,144,.04)"><td class="rank-no">⑨</td><td class="rank-name"><span class="en">Europe</span><span class="zh">零跑</span> <span class="en">Leapmotor</span></td><td><span class="tag-nev">新势力 NEV</span></td><td><strong>6.7万辆</strong></td><td><div class="rank-bar" style="width:5%;background:var(--color-teal)"></div></td><td><span class="badge badge-up">+839%</span></td><td><span class="bi"><span class="en"欧洲</span></span></td></tr>
+          <tr style="background:rgba(14,116,144,.04)"><td class="rank-no">⑩</td><td class="rank-name"><span class="en">Europe</span><span class="zh">小鹏</span> <span class="en">XPENG</span></td><td><span class="tag-nev">新势力 NEV</span></td><td><strong>4.5万辆</strong></td><td><div class="rank-bar" style="width:3.4%;background:var(--color-teal)"></div></td><td><span class="badge badge-up">+210%</span></td><td><span class="bi"><span class="en"欧洲</span></span></td></tr>
+          <tr style="background:rgba(14,116,144,.04)"><td class="rank-no">⑪</td><td class="rank-name"><span class="en">Nordics</span><span class="zh">蔚来</span> <span class="en">NIO</span></td><td><span class="tag-nev">新势力 NEV</span></td><td><strong>1.2万辆</strong></td><td><div class="rank-bar" style="width:0.9%;background:var(--color-teal)"></div></td><td><span class="badge badge-up">+45%</span></td><td><span class="bi"><span class="en"北欧</span></span></td></tr>
+          <tr style="background:rgba(14,116,144,.04)"><td class="rank-no">⑫</td><td class="rank-name"><span class="en">Saudi Arabia</span><span class="zh">理想</span> <span class="en">Li Auto</span></td><td><span class="tag-nev">新势力 NEV</span></td><td><strong>0.5万辆</strong></td><td><div class="rank-bar" style="width:0.4%;background:var(--color-teal)"></div></td><td><span class="badge badge-new">新出海</span></td><td><span class="bi"><span class="en"沙特</span></span></td></tr>
+          <tr style="background:rgba(14,116,144,.04)"><td class="rank-no">⑬</td><td class="rank-name"><span class="en">SE Asia (planned)</span><span class="zh">小米</span> <span class="en">Xiaomi</span></td><td><span class="tag-nev">新势力 NEV</span></td><td style="color:var(--color-text-muted)">尚未出口 / Not yet</td><td>—</td><td style="color:var(--color-text-muted)">—</td><td><span class="bi"><span class="en"东南亚（规划）</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- GLOBAL MARKETS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">6 Key Global Target Markets</div>
+        <div class="zh">🌍 六大全球目标市场</div>
+      </div>
+    </div>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-flag">🇷🇺</div>
+        <div class="market-name"><span class="en">Russia / CIS</span><span class="zh">俄罗斯 / CIS</span></div>
+        <div class="market-share">~21%</div>
+        <div class="market-leaders"><strong>领跑：奇瑞、长城、长安</strong><br><span class="en">Leaders: Chery, GWM, Changan</span><br>制裁后西方品牌退出形成真空 · Sanctions-driven Western exit creates opportunity</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🌎</div>
+        <div class="market-name"><span class="en">Latin America</span><span class="zh">拉丁美洲</span></div>
+        <div class="market-share">~18%</div>
+        <div class="market-leaders"><strong>领跑：奇瑞、比亚迪</strong><br><span class="en">Leaders: Chery, BYD</span><br>巴西、智利、墨西哥为核心 · Brazil, Chile, Mexico are core markets</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🌏</div>
+        <div class="market-name"><span class="en">Southeast Asia</span><span class="zh">东南亚</span></div>
+        <div class="market-share">~17%</div>
+        <div class="market-leaders"><strong>领跑：上汽MG、比亚迪</strong><br><span class="en">Leaders: SAIC MG, BYD</span><br>泰国工厂快速落地 · Thailand factory hub forming</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🌍</div>
+        <div class="market-name"><span class="en">Middle East / Africa</span><span class="zh">中东 / 非洲</span></div>
+        <div class="market-share">~14%</div>
+        <div class="market-leaders"><strong>领跑：奇瑞、吉利、东风</strong><br><span class="en">Leaders: Chery, Geely, Dongfeng</span><br>沙特本地化工厂竞争加剧 · Saudi localization race intensifying</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇪🇺</div>
+        <div class="market-name"><span class="en">Europe</span><span class="zh">欧洲</span></div>
+        <div class="market-share">~11%</div>
+        <div class="market-leaders"><strong>领跑：上汽MG、吉利、零跑</strong><br><span class="en">Leaders: SAIC MG, Geely, Leapmotor</span><br>关税壁垒压制增速 · EU tariff headwinds curbing growth</div>
+      </div>
+      <div class="market-card">
+        <div class="market-flag">🇦🇺</div>
+        <div class="market-name"><span class="en">Aus/NZ &amp; Others</span><span class="zh">澳新 / 其他</span></div>
+        <div class="market-share">~19%</div>
+        <div class="market-leaders"><strong>领跑：长城哈弗、比亚迪</strong><br><span class="en">Leaders: GWM Haval, BYD</span><br>澳洲新能源渗透率快速提升 · AU NEV penetration rising fast</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- STRATEGY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <div class="en">4 Overseas Expansion Strategies</div>
+        <div class="zh">🧭 四大出海策略模式</div>
+      </div>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="strategy-icon">🏭</div>
+        <div class="strategy-title"><span class="en">Local Manufacturing</span><span class="zh">本地建厂</span></div>
+        <div class="strategy-body">
+          <span class="zh">在目标市场直接建设工厂，规避关税，深化本地化，最高风险最大收益</span>
+          <span class="en">Build factories in target markets to avoid tariffs, deepen localization; highest risk, highest reward</span>
+        </div>
+        <div class="strategy-examples">
+          <span class="example-chip">比亚迪泰国 BYD Thailand</span>
+          <span class="example-chip">比亚迪匈牙利 BYD Hungary</span>
+          <span class="example-chip">长城泰国 GWM Thailand</span>
+          <span class="example-chip">奇瑞巴西 Chery Brazil</span>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-icon">🤝</div>
+        <div class="strategy-title"><span class="en">Strategic Alliance</span><span class="zh">战略联盟</span></div>
+        <div class="strategy-body">
+          <span class="zh">与当地或国际车企/资本合作，快速获取渠道与政策资源</span>
+          <span class="en">Partner with local or global OEMs/capital for fast channel access and regulatory support</span>
+        </div>
+        <div class="strategy-examples">
+          <span class="example-chip">零跑×Stellantis</span>
+          <span class="example-chip">吉利×Proton</span>
+          <span class="example-chip">上汽×GM印度</span>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-icon">📦</div>
+        <div class="strategy-title"><span class="en">CKD Assembly</span><span class="zh">CKD组装</span></div>
+        <div class="strategy-body">
+          <span class="zh">散件出口后在当地组装，降低整车关税，快速落地，适合中等体量市场</span>
+          <span class="en">Export kits, assemble locally to reduce vehicle tariffs; ideal for mid-size markets</span>
+        </div>
+        <div class="strategy-examples">
+          <span class="example-chip">奇瑞南非 Chery SA</span>
+          <span class="example-chip">东风南非 DF SA</span>
+          <span class="example-chip">小鹏印尼 XPENG ID</span>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-icon">🏪</div>
+        <div class="strategy-title"><span class="en">Direct Retail Brand</span><span class="zh">直营品牌</span></div>
+        <div class="strategy-body">
+          <span class="zh">直接出口整车并建立品牌直营门店，掌握用户数据与品牌溢价，适合高端定位</span>
+          <span class="en">Export complete vehicles and open brand-owned stores; own user data &amp; premium pricing; suited for premium segments</span>
+        </div>
+        <div class="strategy-examples">
+          <span class="example-chip">蔚来欧洲 NIO EU</span>
+          <span class="example-chip">小鹏欧洲 XPENG EU</span>
+          <span class="example-chip">理想中东 Li Auto ME</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer style="border-top:1px solid var(--color-divider);padding:var(--space-8) var(--space-8);text-align:center;color:var(--color-text-faint);font-size:var(--text-xs)">
+  <div style="margin-bottom:var(--space-2)">中国汽车出海深度报告 · China Auto Export Intelligence Report</div>
+  <div>数据截止 2025年末 · Data as of end-2025 · 仅供参考 For reference only</div>
+</footer>
+
+<script>
+let isDark = true;
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  buildCharts();
+  const btn = document.getElementById('themeBtn');
+  btn.innerHTML = isDark
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> 主题 Theme'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> 主题 Theme';
+}
+
+function switchTab(e, group, id) {
+  document.querySelectorAll('#' + group + 'Tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[id^="' + group + '-"]').forEach(c => c.classList.remove('active'));
+  document.getElementById(group + '-' + id).classList.add('active');
+  e.currentTarget.classList.add('active');
+}
+
+const chartsMap = {};
+function getTC() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    text: dark ? '#e6e3de' : '#1a1714',
+    muted: dark ? '#7a7875' : '#6b6966',
+    grid: dark ? '#252321' : '#dcd9d5',
+    surface: dark ? '#171614' : '#faf9f7',
+  };
+}
+
+function buildCharts() {
+  const tc = getTC();
+  const legacyLabels = ['奇瑞\nChery', '上汽\nSAIC', '比亚迪\nBYD', '长安\nChangan', '长城\nGWM', '吉利\nGeely', '东风\nDongfeng', '广汽\nGAC'];
+  const legacyVols = [134, 107, 105, 64, 50, 42, 25, 13];
+  const legacyColors = ['#c0392b','#1d4ed8','#16a34a','#0e7490','#d97706','#7c3aed','#4b5563','#9d174d'];
+  const legacyGrowth = [12, -8, 142, 55, 25, 18, 20, 30];
+  const nevLabels = ['零跑\nLeapmotor', '小鹏\nXPENG', '蔚来\nNIO', '理想\nLi Auto'];
+  const nevVols = [6.7, 4.5, 1.2, 0.5];
+  const nevColors = ['#f97316','#2563eb','#475569','#059669'];
+  const destLabels = ['俄罗斯/CIS\nRussia/CIS', '拉丁美洲\nLatAm', '东南亚\nSE Asia', '中东/非洲\nME/Africa', '欧洲\nEurope', '澳新/其他\nOthers'];
+  const destVals = [21, 18, 17, 14, 11, 19];
+  const destColors = ['#c0392b','#d97706','#0e7490','#f59e0b','#1d4ed8','#7c3aed'];
+  const baseOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
+
+  ['c1','c2','c3','c4'].forEach(k => { if (chartsMap[k]) { chartsMap[k].destroy(); delete chartsMap[k]; } });
+
+  chartsMap.c1 = new Chart(document.getElementById('chart1'), {
+    type: 'bar',
+    data: { labels: legacyLabels, datasets: [{ data: legacyVols, backgroundColor: legacyColors, borderRadius: 5 }] },
+    options: { ...baseOpts, indexAxis: 'y', scales: {
+      x: { grid: { color: tc.grid }, ticks: { color: tc.muted, font:{size:11} }, border:{color:tc.grid} },
+      y: { grid: { display: false }, ticks: { color: tc.text, font: { size: 10 } }, border:{display:false} }
+    }}
+  });
+  chartsMap.c2 = new Chart(document.getElementById('chart2'), {
+    type: 'bar',
+    data: { labels: legacyLabels, datasets: [{ data: legacyGrowth, backgroundColor: legacyGrowth.map(v => v>=0?'rgba(22,163,74,.75)':'rgba(239,68,68,.75)'), borderRadius: 5 }] },
+    options: { ...baseOpts, scales: {
+      x: { grid: { display: false }, ticks: { color: tc.text, font: { size: 10 } }, border:{display:false} },
+      y: { grid: { color: tc.grid }, ticks: { color: tc.muted, font:{size:11}, callback: v => v+'%' }, border:{color:tc.grid} }
+    }}
+  });
+  chartsMap.c3 = new Chart(document.getElementById('chart3'), {
+    type: 'bar',
+    data: { labels: nevLabels, datasets: [{ data: nevVols, backgroundColor: nevColors, borderRadius: 5 }] },
+    options: { ...baseOpts, scales: {
+      x: { grid: { display: false }, ticks: { color: tc.text, font:{size:10} }, border:{display:false} },
+      y: { grid: { color: tc.grid }, ticks: { color: tc.muted, font:{size:11} }, border:{color:tc.grid} }
+    }}
+  });
+  chartsMap.c4 = new Chart(document.getElementById('chart4'), {
+    type: 'doughnut',
+    data: { labels: destLabels, datasets: [{ data: destVals, backgroundColor: destColors, borderWidth: 2, borderColor: tc.surface }] },
+    options: { ...baseOpts, plugins: { legend: { display: true, position: 'right', labels: { color: tc.muted, font: { size: 10 }, padding: 8, boxWidth: 12 } } }, cutout: '55%' }
+  });
+}
+buildCharts();
+</script>
+</body>
+</html>
